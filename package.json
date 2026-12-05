@@ -1,6 +1,6 @@
 {
   "name": "sonora",
-  "version": "0.1.0",
+  "version": "0.5.0-beta",
   "description": "Local-first music player & metadata organizer",
   "main": "out/main/index.js",
   "scripts": {
@@ -9,19 +9,21 @@
     "preview": "electron-vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "playwright test",
     "postinstall": "electron-rebuild -f -w better-sqlite3",
     "build:win": "npm run build && electron-builder --win"
   },
   "dependencies": {
     "better-sqlite3": "^11.7.0",
     "lucide-react": "^0.460.0",
-    "music-metadata": "^10.5.0",
+    "music-metadata": "^13.0.5",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "zustand": "^5.0.1"
   },
   "devDependencies": {
     "@electron/rebuild": "^3.6.0",
+    "@playwright/test": "^1.65.2",
     "@types/better-sqlite3": "^7.6.11",
     "@types/node": "^20.17.0",
     "@types/react": "^18.3.12",
@@ -46,6 +48,10 @@
     "files": [
       "out/**/*",
       "package.json"
+    ],
+    "asarUnpack": [
+      "**/*.node",
+      "node_modules/better-sqlite3/**/*"
     ],
     "win": {
       "target": "nsis"
